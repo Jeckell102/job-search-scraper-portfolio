@@ -1,0 +1,6 @@
+[
+  {"company": "Northstar Robotics", "title": "Python Automation Engineer", "location": "Boston, MA", "source": "synthetic-ats", "external_id": "nr-101", "description": "Build Python automation and data pipelines for warehouse robots."},
+  {"company": "Northstar Robotics", "title": "Python Automation Engineer", "location": "Boston, MA", "source": "synthetic-ats", "external_id": "nr-101", "description": "Duplicate delivery of the same listing; stable key should collapse it."},
+  {"company": "Cedar Analytics", "title": "Data Platform Engineer", "location": "Remote - US", "source": "synthetic-transient", "external_id": "ca-202", "description": "Operate distributed data collection with resilient recovery."},
+  {"company": "Harbor Systems", "title": "Product Designer", "location": "Austin, TX", "source": "synthetic-transient", "external_id": "hs-303", "description": "Design product experiences and research workflows."}
+]
