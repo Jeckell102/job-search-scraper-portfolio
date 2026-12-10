@@ -59,7 +59,9 @@ The private application also has an independent engineering workflow that addres
 
 Historical internal verification documented three model-authored wrapper releases that passed end-to-end live validation, returning 31 aggregate posting entries across the three integrations. A separate Jetson-authored candidate was held after its validation failed, demonstrating that creation alone does not authorize deployment.
 
-The public repository retains representative repair, qualification, and release-control source, but its offline demo does not execute Jetson inference, contact live employers, or deploy wrappers. The production worker, private model configuration, and release authorization remain separate.
+The public repository retains representative repair, qualification, and release-control source, but its offline demo does not execute Jetson inference, contact live employers, or deploy wrappers. The independent development coordinator owns task state and validation; Jetson supplies inference. A separate experience library captures eligible engineering outcomes and lessons for future work. The production worker, private model configuration, and release authorization remain separate.
+
+[Independent engineering and learning subsystem architecture](docs/ENGINEERING_SUBSYSTEM.md) · [Illustrative sanitized outcome records](docs/evidence/engineering-outcomes.json)
 
 ## Run it in under five minutes
 
