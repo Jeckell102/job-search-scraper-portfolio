@@ -37,3 +37,7 @@ The larger dashboard scenario is separately generated from a fictional aggregate
 The [GitHub Actions CI workflow](../.github/workflows/ci.yml) installs Python 3.11 and dependencies, installs Chromium for the dashboard regression, runs the offline suite and demonstration, and scans the public repository for sensitive material. It uses read-only repository permissions and needs no private credentials. The README status badge reports the actual GitHub workflow result once it has run; no hosted CI result is claimed before that.
 
 After the founder-facing README and CI revision, the full suite was rerun in one local invocation with Chromium available: **513 passed in 37.41 seconds**. The console demo and publication-tree audit also passed. Hosted GitHub CI has not yet run.
+
+## Engineering evidence excerpts
+
+Run `python -m pytest -q tests/test_engineering_evidence.py` in the supported environment. Four focused synthetic tests cover stable receipt fingerprints, immutable evidence storage, duplicate/conflict handling, and closed-case history. They do not exercise live Jetson inference, task dispatch, or deployment.
