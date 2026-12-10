@@ -1,11 +1,11 @@
 # Job Search Scraper
-### Turning thousands of job listings into a manageable opportunity pipeline
+### A resilient job-discovery, AI review, and integration-engineering system
 
 [![CI](https://github.com/Jeckell102/job-search-scraper-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/Jeckell102/job-search-scraper-portfolio/actions/workflows/ci.yml)
 
 Job searches don't scale when every employer has a different careers site and every listing needs to be read manually. I built a system that collects listings across hundreds of employers, keeps their job inventories up to date, and uses AI to help surface promising opportunities for human review.
 
-It uses AI for two distinct purposes: screening job opportunities and maintaining the software integrations that collect them. A separate NVIDIA Jetson-based engineering workflow develops employer-specific integration code (wrappers), with validation and controlled release before it returns to the collection system.
+The system uses AI in two distinct ways: to assess job opportunities and to assist development of the employer-specific software integrations (adapters) that collect them. In the private engineering workflow, an independent development coordinator owns the development lifecycle and release evidence; NVIDIA Jetson supplies local model inference. A separate experience library records engineering outcomes and lessons for future work.
 
 It is designed to keep working when a careers site changes, a scan is interrupted, or an AI review is retried, without duplicating work or overwriting human decisions.
 
@@ -13,11 +13,22 @@ It is designed to keep working when a careers site changes, a scan is interrupte
 
 | **960+** | **71,000+** | **490+** | **513** | **8×+** | **3** |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| Companies tracked | Job posting records collected | Qualified opportunities identified | Regression tests passed locally | Faster controlled processing | AI-authored integrations validated |
+| Companies tracked | Job posting records collected | Qualified opportunities identified | Baseline regression tests passed locally | Faster controlled processing | AI-authored integrations validated |
 
 The first three figures are drawn from December 2026 operating records of the private application. They are not counts from the public demo. The regression count was verified locally, and the speedup comes from controlled historical benchmarks, not live network performance. The three integrations passed documented live validation in the private workflow. [Metric definitions and evidence](docs/METRICS.md).
 
-This repository is a **sanitized edition of the actual privately operated system**, not a rewritten proof of concept. The public demo preserves its core collection, storage, review, recovery, and monitoring mechanisms, using fictional data and mock AI assessments so it can run without credentials.
+This repository is a **sanitized, production-derived edition of the privately operated system**, not a rewritten proof of concept. It preserves core collection, storage, review, recovery, and monitoring mechanisms, using fictional data and mock AI assessments so the public demonstration can run without credentials.
+
+## What is included in the public edition?
+
+| System area | Public repository | Private operating system |
+| --- | --- | --- |
+| Collection, review and reconciliation | Executable production-derived mechanisms and synthetic end-to-end demo | Live employer configuration, model inference and workbook integration |
+| Development coordinator and Jetson | Representative scraper-side engineering boundaries, offline coordinator state and assignment digests, and evidence fingerprints | Independent engineering runtime, native inference service and operational release authorization |
+| Engineering experience library | Local immutable evidence, closed-case history, and human-directed read-only case lookup with content integrity verification | Production lesson capture, runtime feedback and private task history |
+| Monitoring | Actual renderer with synthetic database projections | Live operational data and private infrastructure |
+
+The public edition is intentionally **not** a live deployment of the complete native system. The [engineering subsystem documentation](docs/ENGINEERING_SUBSYSTEM.md) maps each component to its public or private boundary.
 
 ## Operational dashboard
 
@@ -50,7 +61,7 @@ The architecture separates fast screening, detailed assessment, and engineering 
 
 ## AI-assisted adapter development on NVIDIA Jetson
 
-The private application also has an independent engineering workflow that addresses a different scaling problem: employer integration failures. Instead of manually rebuilding every broken adapter, the application can route eligible failures into a development queue, with AI-assisted candidate development running on an NVIDIA Jetson edge-computing system.
+The private application also has an independent engineering workflow that addresses employer integration failures. Collection, job-fit review and engineering have separate responsibilities. An independent coordinator owns development task state, evidence and qualification; an NVIDIA Jetson edge-computing platform supplies bounded local inference.
 
 - **Failure intake:** Collection failures are categorized and routed to an independent engineering queue, with ownership and duplicate-work controls.
 - **Candidate development:** The Jetson-based workflow produces employer-specific wrapper candidates and preserves the evidence associated with each candidate.
@@ -59,9 +70,11 @@ The private application also has an independent engineering workflow that addres
 
 Historical internal verification documented three model-authored wrapper releases that passed end-to-end live validation, returning 31 aggregate posting entries across the three integrations. A separate Jetson-authored candidate was held after its validation failed, demonstrating that creation alone does not authorize deployment.
 
-The public repository retains representative repair, qualification, and release-control source, but its offline demo does not execute Jetson inference, contact live employers, or deploy wrappers. The independent development coordinator owns task state and validation; Jetson supplies inference. A separate experience library captures eligible engineering outcomes and lessons for future work. The production worker, private model configuration, and release authorization remain separate.
+**Continuous engineering learning.** A separate experience library records eligible engineering outcomes and lessons. Its evidence and closed-case records are immutable and distinguish historical observations from authorization to release. The public repository includes production-derived state and assignment digests, evidence fingerprints, content-addressed SQLite evidence storage, and human-directed read-only case lookup with integrity verification. The human-directed case reader is an offline public adaptation of the private library's read-only and hash-verification patterns, not its native automated lesson-selection runtime. These functions can be inspected and tested offline with synthetic records; they do not dispatch work, invoke models, modify adapter source, or authorize release.
 
-[Independent engineering and learning subsystem architecture](docs/ENGINEERING_SUBSYSTEM.md) · [Production-derived evidence and learning source](src/engineering_evidence/) · [Offline regression tests](tests/test_engineering_evidence.py) · [Illustrative sanitized outcome records](docs/evidence/engineering-outcomes.json)
+The public repository retains representative repair, qualification, release-control and evidence-storage source. Its offline demo does not execute Jetson inference, contact live employers, deploy wrappers or run the complete private learning service. The native production worker, model configuration and release authorization remain private.
+
+[Independent engineering and learning subsystem architecture](docs/ENGINEERING_SUBSYSTEM.md) · [Coordinator records](src/engineering_evidence/coordinator_records.py) · [Evidence and learning source](src/engineering_evidence/) · [Offline regression tests](tests/test_engineering_evidence.py) · [Illustrative sanitized outcome records](docs/evidence/engineering-outcomes.json)
 
 ## Run it in under five minutes
 
@@ -131,6 +144,7 @@ The two benchmark comparisons are historical controlled experiments, not live ne
 | Storage, synchronization | [sqlite_repository.py](src/job_search_helper/sqlite_repository.py), [sheets_sync.py](src/job_search_helper/sheets_sync.py), [run_sync.py](src/job_search_helper/run_sync.py) |
 | AI review | [scrape_first_pass.py](src/job_search_helper/scrape_first_pass.py), [review_queue.py](src/job_search_helper/review_queue.py), [review_runtime.py](src/job_search_helper/review_runtime.py), [review_publication.py](src/job_search_helper/review_publication.py) |
 | Repair workflow | [company_repair_intake.py](src/job_search_helper/company_repair_intake.py), [ordinary_wrapper_queue.py](src/job_search_helper/ordinary_wrapper_queue.py), [release_qualification.py](src/job_search_helper/release_qualification.py) |
+| Engineering coordinator and learning records | [Coordinator record digests](src/engineering_evidence/coordinator_records.py), [evidence fingerprints and library components](src/engineering_evidence/), [subsystem architecture](docs/ENGINEERING_SUBSYSTEM.md), [focused regression tests](tests/test_engineering_evidence.py) |
 | Observability | [monitoring dashboard](src/monitoring_dashboard/) |
 | Runnable demo and regressions | [portfolio_demo](src/portfolio_demo/), [tests](tests/) |
 
