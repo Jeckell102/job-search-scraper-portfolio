@@ -5,15 +5,17 @@
 
 Job searches don't scale when every employer has a different careers site and every listing needs to be read manually. I built a system that collects listings across hundreds of employers, keeps their job inventories up to date, and uses AI to help surface promising opportunities for human review.
 
+It uses AI for two distinct purposes: screening job opportunities and maintaining the software integrations that collect them. A separate NVIDIA Jetson-based engineering workflow develops employer-specific integration code (wrappers), with validation and controlled release before it returns to the collection system.
+
 It is designed to keep working when a careers site changes, a scan is interrupted, or an AI review is retried, without duplicating work or overwriting human decisions.
 
 ## Results at a glance
 
-| **960+** | **71,000+** | **490+** | **513** | **8×+** |
-| :---: | :---: | :---: | :---: | :---: |
-| Companies tracked | Job posting records collected | Qualified opportunities identified | Regression tests passed locally | Faster controlled processing |
+| **960+** | **71,000+** | **490+** | **513** | **8×+** | **3** |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| Companies tracked | Job posting records collected | Qualified opportunities identified | Regression tests passed locally | Faster controlled processing | AI-authored integrations validated |
 
-The first three figures are drawn from December 2026 operating records of the private application. They are not counts from the public demo. The regression count was verified locally, and the speedup comes from controlled historical benchmarks, not live network performance. [Metric definitions and evidence](docs/METRICS.md).
+The first three figures are drawn from December 2026 operating records of the private application. They are not counts from the public demo. The regression count was verified locally, and the speedup comes from controlled historical benchmarks, not live network performance. The three integrations passed documented live validation in the private workflow. [Metric definitions and evidence](docs/METRICS.md).
 
 This repository is a **sanitized edition of the actual privately operated system**, not a rewritten proof of concept. The public demo preserves its core collection, storage, review, recovery, and monitoring mechanisms, using fictional data and mock AI assessments so it can run without credentials.
 
