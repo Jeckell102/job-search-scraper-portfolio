@@ -46,6 +46,19 @@ The architecture separates fast screening, detailed assessment, and engineering 
 
 [Detailed architecture and trust boundaries](docs/ARCHITECTURE.md) · [Review runtime](src/job_search_helper/review_runtime.py) · [Orchestration controller](src/job_search_helper/scrape_first_pass.py)
 
+## AI-assisted adapter development on NVIDIA Jetson
+
+The private application also has an independent engineering workflow that addresses a different scaling problem: employer integration failures. Instead of manually rebuilding every broken adapter, the application can route eligible failures into a development queue, with AI-assisted candidate development running on an NVIDIA Jetson edge-computing system.
+
+- **Failure intake:** Collection failures are categorized and routed to an independent engineering queue, with ownership and duplicate-work controls.
+- **Candidate development:** The Jetson-based workflow produces employer-specific wrapper candidates and preserves the evidence associated with each candidate.
+- **Validation and controlled release:** Candidates must satisfy functional and data-quality checks before the release controller can install the exact qualified version. Incomplete results remain incomplete; unsuccessful candidates are held, not silently promoted.
+- **Feedback and recovery:** Validation outcomes return to the engineering workflow. Release records and rollback safeguards preserve accountability when a candidate fails.
+
+Historical internal verification documented three model-authored wrapper releases that passed end-to-end live validation, returning 31 aggregate posting entries across the three integrations. A separate Jetson-authored candidate was held after its validation failed, demonstrating that creation alone does not authorize deployment.
+
+The public repository retains representative repair, qualification, and release-control source, but its offline demo does not execute Jetson inference, contact live employers, or deploy wrappers. The production worker, private model configuration, and release authorization remain separate.
+
 ## Run it in under five minutes
 
 Python 3.11+ is required. From the repository root:
