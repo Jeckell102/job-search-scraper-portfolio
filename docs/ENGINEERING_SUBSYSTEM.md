@@ -30,10 +30,10 @@ The experience library retains engineering outcomes and lessons for future work.
 | Component | Production role | Public edition |
 | --- | --- | --- |
 | Collection and failure intake | Normalizes postings, preserves incomplete outcomes, and records eligible engineering requests | Representative production source |
-| Development coordinator | Owns task lifecycle, evidence, isolated candidate work and engineering feedback | Evidence fingerprinting source included; live host excluded |
+| Development coordinator | Owns task lifecycle, evidence, isolated candidate work and engineering feedback | Evidence fingerprinting and assignment/state digests included; live host excluded |
 | Jetson inference | Supplies bounded model inference for candidate development | Architectural description; model, endpoints and host settings excluded |
 | Validation and release | Assesses candidate evidence, controls installation and retains rollback records | Representative scraper-side qualification and release source |
-| Experience library | Captures eligible engineering outcomes and retained lessons for future work | Production-derived immutable evidence storage and closed-case history; private records excluded |
+| Experience library | Captures eligible engineering outcomes and retained lessons for future work | Production-derived immutable evidence storage, closed-case history and human-directed case lookup; private records excluded |
 | Monitoring | Reads bounded operational projections | Representative dashboard source and fixture-rendered UI |
 
 ## Documented production evidence
@@ -52,6 +52,8 @@ The public repository contains representative scraper-side repair intake and rel
 
 - [Coordinator evidence fingerprinting](../src/engineering_evidence/coordinator_evidence.py): extracted deterministic manifest hashing and normalization of successful receipt fingerprints from the private development coordinator. It does not execute tests or dispatch tasks.
 - [Wrapper learning evidence storage](../src/engineering_evidence/wrapper_library.py): extracted identity normalization, content-addressed SQLite evidence, immutable case conflict handling, deduplication and closed-case records from the private experience library. The original implicit database location was removed; callers supply an explicit local database path. Live retrieval and worker integration are excluded.
+- [Coordinator state identity](../src/engineering_evidence/coordinator_records.py): extracted task-state and reviewed assignment digest helpers, without native dispatch or execution.
+- The learning library also includes a public-only, read-only case lookup adaptation that retrieves an explicitly requested case, checks artifact hashes, and does not select model context.
 - [Focused regression tests](../tests/test_engineering_evidence.py): synthetic evidence verifies stable hashes, duplicate detection, conflicting case rejection and the distinction between recorded history and qualified work.
 
 These are actual extracted algorithms with limited sanitization, not the full native coordinator or learning runtime. They have no model calls, website requests, source modification or deployment access.
