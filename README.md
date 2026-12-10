@@ -61,7 +61,7 @@ Historical internal verification documented three model-authored wrapper release
 
 The public repository retains representative repair, qualification, and release-control source, but its offline demo does not execute Jetson inference, contact live employers, or deploy wrappers. The independent development coordinator owns task state and validation; Jetson supplies inference. A separate experience library captures eligible engineering outcomes and lessons for future work. The production worker, private model configuration, and release authorization remain separate.
 
-[Independent engineering and learning subsystem architecture](docs/ENGINEERING_SUBSYSTEM.md) · [Illustrative sanitized outcome records](docs/evidence/engineering-outcomes.json)
+[Independent engineering and learning subsystem architecture](docs/ENGINEERING_SUBSYSTEM.md) · [Production-derived evidence and learning source](src/engineering_evidence/) · [Offline regression tests](tests/test_engineering_evidence.py) · [Illustrative sanitized outcome records](docs/evidence/engineering-outcomes.json)
 
 ## Run it in under five minutes
 
