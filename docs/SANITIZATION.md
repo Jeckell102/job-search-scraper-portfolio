@@ -28,3 +28,7 @@ python scripts/audit_public.py
 ```
 
 Pattern-based scanning is a safeguard, not a formal guarantee that arbitrary source cannot contain sensitive information. Review the candidate before publication, particularly retained public employer adapter endpoints. No production environment file, credential, database, log, private document, or native authorization was included.
+
+## Independent engineering subsystem documentation
+
+The architecture overview and fictional outcome examples describe the independent development coordinator, Jetson inference and experience library without publishing the host implementation, live task records, model prompts, infrastructure details or learning database. These examples are illustrative rather than executable production traces. See [engineering subsystem](ENGINEERING_SUBSYSTEM.md).
