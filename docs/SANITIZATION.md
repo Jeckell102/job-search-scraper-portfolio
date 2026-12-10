@@ -31,4 +31,4 @@ Pattern-based scanning is a safeguard, not a formal guarantee that arbitrary sou
 
 ## Independent engineering subsystem documentation
 
-The architecture overview and fictional outcome examples describe the independent development coordinator, Jetson inference and experience library without publishing the host implementation, live task records, model prompts, infrastructure details or learning database. These examples are illustrative rather than executable production traces. See [engineering subsystem](ENGINEERING_SUBSYSTEM.md).
+The architecture overview and fictional outcome examples describe the independent development coordinator, Jetson inference and experience library without publishing the live host implementation, live task records, model prompts, infrastructure details or learning database. Selected pure evidence hashing and local evidence-storage functions have been extracted into the public edition; the native task dispatcher, live learning retrieval and deployment services remain excluded. These examples are illustrative rather than executable production traces. See [engineering subsystem](ENGINEERING_SUBSYSTEM.md).
