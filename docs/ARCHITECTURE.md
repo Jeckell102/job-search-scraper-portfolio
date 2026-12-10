@@ -26,6 +26,8 @@ The public demo uses deterministic assessments in place of model output. The pro
 
 A separate workflow observes collection failures, classifies typed evidence, creates durable repair work and enforces ownership and release qualification. It does not make a failed scan complete merely because a candidate adapter compiles. Representative intake, handoff, ordinary repair queue, validation, release binding and rollback mechanisms are retained. Private historical approvals, native release configurations, host execution service, hardware and live model account are excluded; no production release is claimed.
 
+The independent development coordinator owns engineering tasks, isolated candidate work, and qualification evidence; Jetson supplies local inference. Eligible outcomes and lessons are captured in a separate experience library. See [Independent AI engineering and learning subsystem](ENGINEERING_SUBSYSTEM.md) for a dedicated diagram, responsibility boundaries and documented outcomes.
+
 ## Monitoring
 
 The monitor reads independently bounded SQLite projections and normalizes source envelopes before rendering static HTML. It makes no model request or producer write. Freshness and coverage are explicit, and unknown counts are never fabricated. The demo reads the actual synthetic job database and renders through the same collector contract. Optional external observations are absent.
