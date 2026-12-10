@@ -13,11 +13,14 @@ digraph architecture {
   queues [label="Two-pass review queue\nOwned leases · source versions",shape=cylinder];
   ai [label="AI assessment interface\nDeterministic fixture in demo",fillcolor="#ede9fe",color="#8b5cf6"];
   verify [label="Guarded decision writeback\nScoped publication receipts"];
-  repair [label="Independent repair queue\nTyped failures · ownership\nCandidate qualification",fillcolor="#fff7ed",color="#ea580c"];
+  repair [label="Independent repair queue\nTyped failures · ownership",fillcolor="#fff7ed",color="#ea580c"];
+  jetson [label="NVIDIA Jetson\nAI-assisted integration development",fillcolor="#fff7ed",color="#ea580c"];
+  qualification [label="Validation & controlled release\nFeedback · rollback safeguards",fillcolor="#fff7ed",color="#ea580c"];
   dashboard [label="Read-only operations dashboard\nBounded projections · freshness",fillcolor="#dcfce7",color="#16a34a"];
   source -> adapters -> inbox -> engine -> db -> sync -> sink -> queues -> ai -> verify;
   adapters -> repair [style=dashed,constraint=false];
-  repair -> adapters [label="admitted candidate",style=dashed,constraint=false];
+  repair -> jetson -> qualification [style=dashed,constraint=false];
+  qualification -> adapters [label="qualified integration",style=dashed,constraint=false];
   db -> dashboard [style=dotted,constraint=false];
   queues -> dashboard [style=dotted,constraint=false];
   verify -> db [label="verified outcomes",color="#0f766e",constraint=false];
