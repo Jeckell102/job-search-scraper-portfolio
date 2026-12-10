@@ -1,0 +1,27 @@
+{
+  "kind": "fictional illustrative records",
+  "note": "Not production evidence or a live execution trace.",
+  "outcomes": [
+    {
+      "example": "A",
+      "candidate": "created",
+      "validation": "passed",
+      "release": "qualified",
+      "experience": "eligible outcome summary"
+    },
+    {
+      "example": "B",
+      "candidate": "created",
+      "validation": "failed",
+      "release": "held",
+      "experience": "eligible failure summary"
+    },
+    {
+      "example": "C",
+      "candidate": "not confirmed",
+      "validation": "not assessed",
+      "release": "held",
+      "experience": "uncertainty retained"
+    }
+  ]
+}
