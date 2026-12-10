@@ -65,3 +65,29 @@ def record_closed(case_id, provider, targets, families, interface, behavior, out
     return store(dict(id=case_id,provider=provider,targets=identities(targets),families=identities(families),
                       interface=interface,behavior=behavior,outcome=outcome,diagnostic=diagnostic,
                       grade="history",kind="closed",rank=0),artifacts,db_path)
+
+
+
+def read_case(case_id, db_path):
+    """Retrieve one explicitly requested historical case and verify its evidence.
+
+    This public-only offline reader adapts the production library's read-only
+    SQLite and content-hash verification patterns. It does not select lessons
+    for a model, authorize a task, or consult a live service.
+    """
+    path = Path(db_path).resolve()
+    if not path.is_file():
+        raise FileNotFoundError(path)
+    with closing(sqlite3.connect(path.as_uri()+"?mode=ro", uri=True)) as db:
+        db.execute("BEGIN")
+        row = db.execute("SELECT metadata FROM cases WHERE id=?", (case_id,)).fetchone()
+        if row is None:
+            return None
+        metadata = json.loads(row[0])
+        evidence = {}
+        for label, pin in metadata["artifacts"].items():
+            blob = db.execute("SELECT content FROM evidence WHERE sha=?", (pin,)).fetchone()
+            if blob is None or hashlib.sha256(blob[0]).hexdigest() != pin:
+                raise CuratedConflict("Historical evidence integrity failure: " + case_id)
+            evidence[label] = blob[0]
+        return {"metadata": metadata, "evidence": evidence}
