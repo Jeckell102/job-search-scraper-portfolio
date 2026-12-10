@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
 <title id="title">Production architecture: collection, persistence, two-pass review, repair and monitoring</title>
-<desc id="desc">Concurrent public job board collection is buffered in SQLite. A single writer reconciles jobs, confirms publication, then releases versioned tasks for AI review. Decisions are guarded and written back. Independently, repair requires candidate qualification, and monitoring reads bounded projections.</desc>
+<desc id="desc">Concurrent public job board collection is buffered in SQLite. A single writer reconciles jobs, confirms publication, then releases versioned tasks for AI review. Decisions are guarded and written back. Separately, a Jetson-assisted engineering workflow develops new integration candidates, with qualification and controlled release returning validated integrations to collection. Monitoring reads bounded projections.</desc>
 <defs>
 <marker id="arrow" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0 0 L9 3.5 L0 7Z" fill="#456075"/></marker>
 <marker id="teal" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0 0 L9 3.5 L0 7Z" fill="#087b74"/></marker>
@@ -66,14 +66,15 @@ text {font-family: system-ui, 'Segoe UI', Arial, sans-serif; fill:#183044}
 <text x="694" y="468" class="small" fill="#087b74">verified outcomes</text>
 <!-- independent paths -->
 <rect x="32" y="534" width="550" height="99" rx="13" fill="#fff8ee" stroke="#e3b579"/>
-<text x="56" y="565" class="h">Independent repair path</text>
-<text x="56" y="590" class="small">Typed failure → durable repair task → candidate qualification</text>
-<text x="56" y="610" class="small">A separate admission and rollback boundary protects the scraper.</text>
+<text x="56" y="565" class="h">Independent AI engineering path</text>
+<text x="56" y="590" class="small">Failed integration → engineering queue → NVIDIA Jetson</text>
+<text x="56" y="610" class="small">AI-developed wrapper → validation → controlled release</text>
 <rect x="618" y="534" width="550" height="99" rx="13" fill="#f0faf4" stroke="#8acda4"/>
 <text x="642" y="565" class="h">Read-only operational dashboard</text>
 <text x="642" y="590" class="small">Bounded projections, recent outcomes and source freshness</text>
 <text x="642" y="610" class="small">No producer changes, model calls or fabricated unknown counts.</text>
 <path d="M104 451V534" class="repair"/>
+<path d="M32 593H20V304H64" class="repair"/>
 <path d="M700 484V511H820V534" class="dotted"/>
 <path d="M1094 484V534" class="dotted"/>
 <text x="40" y="667" class="small">Solid: data and verified delivery · Dashed: separate repair · Dotted: read-only observations</text>
