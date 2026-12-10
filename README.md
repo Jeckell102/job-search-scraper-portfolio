@@ -38,6 +38,23 @@ Actual dashboard UI, rendered from the synthetic two-company demo. The private h
 
 [Full desktop dashboard](docs/media/dashboard-desktop.png) · [Mobile view](docs/media/dashboard-mobile.png) · [Illustrative larger fixture showing optional operational cards](docs/media/dashboard-scenario.png)
 
+## AI-assisted adapter development on NVIDIA Jetson
+
+The private application also has an independent engineering workflow that addresses employer integration failures. Collection, job-fit review and engineering have separate responsibilities. An independent coordinator owns development task state, evidence and qualification; an NVIDIA Jetson edge-computing platform supplies bounded local inference.
+
+- **Failure intake:** Collection failures are categorized and routed to an independent engineering queue, with ownership and duplicate-work controls.
+- **Candidate development:** The Jetson-based workflow produces employer-specific wrapper candidates and preserves the evidence associated with each candidate.
+- **Validation and controlled release:** Candidates must satisfy functional and data-quality checks before the release controller can install the exact qualified version. Incomplete results remain incomplete; unsuccessful candidates are held, not silently promoted.
+- **Feedback and recovery:** Validation outcomes return to the engineering workflow. Release records and rollback safeguards preserve accountability when a candidate fails.
+
+Historical internal verification documented three model-authored wrapper releases that passed end-to-end live validation, returning 31 aggregate posting entries across the three integrations. A separate Jetson-authored candidate was held after its validation failed, demonstrating that creation alone does not authorize deployment.
+
+**Continuous engineering learning.** A separate experience library records eligible engineering outcomes and lessons. Its evidence and closed-case records are immutable and distinguish historical observations from authorization to release. The public repository includes production-derived state and assignment digests, evidence fingerprints, content-addressed SQLite evidence storage, and human-directed read-only case lookup with integrity verification. The human-directed case reader is an offline public adaptation of the private library's read-only and hash-verification patterns, not its native automated lesson-selection runtime. These functions can be inspected and tested offline with synthetic records; they do not dispatch work, invoke models, modify adapter source, or authorize release. Six focused regression tests passed locally (Python 3.10 with the source directory on the import path); the supported package and CI environment remains Python 3.11+. The headline 513 count is the earlier baseline, not an updated full-suite total.
+
+The public repository retains representative repair, qualification, release-control and evidence-storage source. Its offline demo does not execute Jetson inference, contact live employers, deploy wrappers or run the complete private learning service. The native production worker, model configuration and release authorization remain private.
+
+[Independent engineering and learning subsystem architecture](docs/ENGINEERING_SUBSYSTEM.md) · [Coordinator records](src/engineering_evidence/coordinator_records.py) · [Evidence and learning source](src/engineering_evidence/) · [Offline regression tests](tests/test_engineering_evidence.py) · [Illustrative sanitized outcome records](docs/evidence/engineering-outcomes.json)
+
 ## How the AI system works
 
 The architecture separates fast screening, detailed assessment, and engineering recovery so that each role has a well-defined job.
@@ -58,23 +75,6 @@ The architecture separates fast screening, detailed assessment, and engineering 
 ![System architecture](docs/media/architecture.svg)
 
 [Detailed architecture and trust boundaries](docs/ARCHITECTURE.md) · [Review runtime](src/job_search_helper/review_runtime.py) · [Orchestration controller](src/job_search_helper/scrape_first_pass.py)
-
-## AI-assisted adapter development on NVIDIA Jetson
-
-The private application also has an independent engineering workflow that addresses employer integration failures. Collection, job-fit review and engineering have separate responsibilities. An independent coordinator owns development task state, evidence and qualification; an NVIDIA Jetson edge-computing platform supplies bounded local inference.
-
-- **Failure intake:** Collection failures are categorized and routed to an independent engineering queue, with ownership and duplicate-work controls.
-- **Candidate development:** The Jetson-based workflow produces employer-specific wrapper candidates and preserves the evidence associated with each candidate.
-- **Validation and controlled release:** Candidates must satisfy functional and data-quality checks before the release controller can install the exact qualified version. Incomplete results remain incomplete; unsuccessful candidates are held, not silently promoted.
-- **Feedback and recovery:** Validation outcomes return to the engineering workflow. Release records and rollback safeguards preserve accountability when a candidate fails.
-
-Historical internal verification documented three model-authored wrapper releases that passed end-to-end live validation, returning 31 aggregate posting entries across the three integrations. A separate Jetson-authored candidate was held after its validation failed, demonstrating that creation alone does not authorize deployment.
-
-**Continuous engineering learning.** A separate experience library records eligible engineering outcomes and lessons. Its evidence and closed-case records are immutable and distinguish historical observations from authorization to release. The public repository includes production-derived state and assignment digests, evidence fingerprints, content-addressed SQLite evidence storage, and human-directed read-only case lookup with integrity verification. The human-directed case reader is an offline public adaptation of the private library's read-only and hash-verification patterns, not its native automated lesson-selection runtime. These functions can be inspected and tested offline with synthetic records; they do not dispatch work, invoke models, modify adapter source, or authorize release. Six focused regression tests passed locally (Python 3.10 with the source directory on the import path); the supported package and CI environment remains Python 3.11+. The headline 513 count is the earlier baseline, not an updated full-suite total.
-
-The public repository retains representative repair, qualification, release-control and evidence-storage source. Its offline demo does not execute Jetson inference, contact live employers, deploy wrappers or run the complete private learning service. The native production worker, model configuration and release authorization remain private.
-
-[Independent engineering and learning subsystem architecture](docs/ENGINEERING_SUBSYSTEM.md) · [Coordinator records](src/engineering_evidence/coordinator_records.py) · [Evidence and learning source](src/engineering_evidence/) · [Offline regression tests](tests/test_engineering_evidence.py) · [Illustrative sanitized outcome records](docs/evidence/engineering-outcomes.json)
 
 ## Run it in under five minutes
 
