@@ -1,0 +1,26 @@
+digraph architecture {
+  graph [bgcolor="#ffffff", pad=".35", nodesep=".38", ranksep=".55",
+         fontname="Helvetica", fontsize=18, label="Job Search Scraper — production architecture", labelloc=t, rankdir=LR];
+  node [shape=box, style="rounded,filled", fillcolor="#f1f5f9", color="#64748b", fontname="Helvetica", fontsize=11, margin=".16,.10"];
+  edge [color="#64748b", penwidth=1.25, arrowsize=.7];
+  source [label="Employer careers sites\nATS APIs · HTML · browser"];
+  adapters [label="Bounded fetch workers\nProvider dispatch · normalize\nRetry · completeness validation", fillcolor="#dbeafe", color="#3b82f6"];
+  inbox [label="Durable inventory inbox\nSQLite WAL",shape=cylinder];
+  engine [label="Single coordinating writer\nIdentity · deduplication\nAbsence guards",fillcolor="#dbeafe",color="#3b82f6"];
+  db [label="Jobs & cycles databases\nRecords · checkpoints · outbox",shape=cylinder];
+  sync [label="Field-level reconciliation\nReadback · conflicts · recovery"];
+  sink [label="Remote workbook\nSynthetic sink in demo",fillcolor="#e0f2fe"];
+  queues [label="Two-pass review queue\nOwned leases · source versions",shape=cylinder];
+  ai [label="AI assessment interface\nDeterministic fixture in demo",fillcolor="#ede9fe",color="#8b5cf6"];
+  verify [label="Guarded decision writeback\nScoped publication receipts"];
+  repair [label="Independent repair queue\nTyped failures · ownership\nCandidate qualification",fillcolor="#fff7ed",color="#ea580c"];
+  dashboard [label="Read-only operations dashboard\nBounded projections · freshness",fillcolor="#dcfce7",color="#16a34a"];
+  source -> adapters -> inbox -> engine -> db -> sync -> sink -> queues -> ai -> verify;
+  adapters -> repair [style=dashed,constraint=false];
+  repair -> adapters [label="admitted candidate",style=dashed,constraint=false];
+  db -> dashboard [style=dotted,constraint=false];
+  queues -> dashboard [style=dotted,constraint=false];
+  verify -> db [label="verified outcomes",color="#0f766e",constraint=false];
+  {rank=same; adapters; repair}
+  {rank=same; db; dashboard}
+}

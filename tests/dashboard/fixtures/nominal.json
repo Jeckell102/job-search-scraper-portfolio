@@ -1,0 +1,173 @@
+{
+  "version": 1,
+  "sources": {
+    "companies": {
+      "sampled_at": "2026-12-02T12:00:00Z",
+      "interval_seconds": 300,
+      "status": "ok",
+      "data": {
+        "monitored_count": 120,
+        "last_successful_scan": "2026-12-02T11:51:00Z"
+      }
+    },
+    "cycles": {
+      "sampled_at": "2026-12-02T12:00:00Z",
+      "interval_seconds": 60,
+      "status": "ok",
+      "data": {
+        "cycle_id": "CYC-FIXTURE01",
+        "cycle_status": "Complete with exceptions",
+        "scope": 120,
+        "complete": 96,
+        "partial": 18,
+        "exceptions": 6,
+        "remaining": 0,
+        "last_checkpoint_at": "2026-12-02T11:55:00Z",
+        "completed_at": "2026-12-02T11:55:00Z",
+        "last_clean_cycle_at": null,
+        "scraper_status": null,
+        "active_cycles": null,
+        "exact_active_workers": null,
+        "exact_waiting_queue": null,
+        "recent_runs": [
+          {
+            "cycle_id": "CYC-FIXTURE01",
+            "started_at": "2026-12-02T11:15:00Z",
+            "completed_at": "2026-12-02T11:55:00Z",
+            "cycle_status": "Complete with exceptions",
+            "scope": 120,
+            "complete": 96,
+            "partial": 18,
+            "exceptions": 6,
+            "remaining": 0
+          }
+        ]
+      }
+    },
+    "activity": {
+      "sampled_at": "2026-12-02T12:00:00Z",
+      "interval_seconds": 300,
+      "status": "ok",
+      "data": {
+        "coverage": "incomplete",
+        "history": [
+          {
+            "hour": "2026-12-02T08:00:00Z",
+            "complete": 82,
+            "partial": 24,
+            "exceptions": 14,
+            "cycles": 1
+          },
+          {
+            "hour": "2026-12-02T10:00:00Z",
+            "complete": 91,
+            "partial": 21,
+            "exceptions": 8,
+            "cycles": 1
+          },
+          {
+            "hour": "2026-12-02T11:00:00Z",
+            "complete": 96,
+            "partial": 18,
+            "exceptions": 6,
+            "cycles": 1
+          }
+        ],
+        "events": [
+          {
+            "at": "2026-12-02T11:55:00Z",
+            "type": "cycle_completed"
+          },
+          {
+            "at": "2026-12-02T11:12:00Z",
+            "type": "scrape_error"
+          },
+          {
+            "at": "2026-12-02T10:05:00Z",
+            "type": "cycle_started"
+          }
+        ],
+        "recent_scans": [
+          {
+            "cycle_id": "CYC-FIXTURE01",
+            "started_at": "2026-12-02T11:15:00Z",
+            "completed_at": "2026-12-02T11:55:00Z",
+            "cycle_status": "Complete with exceptions",
+            "pending_confirmed": 8,
+            "pending_unsettled": 0,
+            "pending_coverage": "exact"
+          }
+        ]
+      }
+    },
+    "wrapper": {
+      "sampled_at": "2026-12-02T12:00:00Z",
+      "interval_seconds": 60,
+      "status": "ok",
+      "data": {
+        "service_status": "active",
+        "tunnel_status": "active",
+        "task_status": "AWAITING_LIVE_VALIDATION",
+        "phase": "validation",
+        "queued": 3,
+        "live_validated": 11,
+        "paused": 12,
+        "awaiting_validation": 6,
+        "failed_validations": null,
+        "experience_cases": 24,
+        "inference_completed": 90,
+        "created": 25,
+        "proven_good": 11,
+        "paused_blocked": 3,
+        "paused_test_failure": 2,
+        "inference_dispatching": 1,
+        "blocked": 3,
+        "review_complete": 2
+      }
+    },
+    "health": {
+      "sampled_at": "2026-12-02T12:00:00Z",
+      "interval_seconds": 60,
+      "status": "ok",
+      "data": {
+        "mulelab_status": "active",
+        "jetson_status": "reachable",
+        "ollama_status": "reachable",
+        "loaded_models": 1,
+        "gpu_percent": null,
+        "memory_percent": null,
+        "temperature_c": null,
+        "storage_percent": null,
+        "inference_activity": null
+      }
+    },
+    "job_volume": {
+      "sampled_at": "2026-12-02T12:00:00Z",
+      "interval_seconds": 60,
+      "status": "ok",
+      "data": {
+        "locally_processed_jobs": 2400,
+        "report_at": "2026-12-02T11:55:00Z"
+      }
+    },
+    "repair_queue": {
+      "sampled_at": "2026-12-02T12:00:00Z",
+      "interval_seconds": 60,
+      "status": "ok",
+      "data": {
+        "total": 18,
+        "waiting": 6,
+        "selected": 1,
+        "blocked": 3,
+        "other_holds": 2,
+        "awaiting_validation": 4,
+        "validated": 2,
+        "task_queued": 3,
+        "task_active": 1,
+        "task_blocked": 3,
+        "task_other_holds": 2,
+        "task_awaiting_validation": 4
+      }
+    }
+  }
+}

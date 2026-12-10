@@ -1,0 +1,43 @@
+{
+  "kind": "synthetic offline replay",
+  "observed_at_utc": "2026-12-10T22:37:17.758767Z",
+  "companies": 2,
+  "providers": [
+    "Greenhouse",
+    "Lever"
+  ],
+  "parallel_workers_observed": 2,
+  "adapter_outcomes": [
+    {
+      "phase": 1,
+      "provider": "Lever",
+      "status": "complete",
+      "normalized_jobs": 1
+    },
+    {
+      "phase": 1,
+      "provider": "Greenhouse",
+      "status": "partial",
+      "normalized_jobs": 2
+    },
+    {
+      "phase": 2,
+      "provider": "Greenhouse",
+      "status": "complete",
+      "normalized_jobs": 2
+    }
+  ],
+  "first_cycle_status": "Complete with exceptions",
+  "resumed_cycle_status": "Complete",
+  "same_cycle_identity": true,
+  "job_history_rows": 2,
+  "opportunity_rows": 2,
+  "fixture_transport_calls": 4,
+  "first_publication_rows": 7,
+  "first_pass_terminal": "DRAINED",
+  "second_pass_terminal": "DRAINED",
+  "review_receipts": {
+    "Written": 2
+  },
+  "remaining_dirty_cells": 0
+}

@@ -4,17 +4,38 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "job-search-scraper-portfolio"
-version = "1.0.0"
-description = "A small, self-contained demonstration of a resilient job discovery pipeline"
+version = "0.2.0"
+description = "Production-derived job inventory and review orchestration (sanitized portfolio)"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+  "cryptography>=50,<51",
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest>=7,<9",
+  "google-api-python-client>=2.150,<3",
+  "google-auth-httplib2>=0.2,<1",
+  "google-auth-oauthlib>=1.2,<2",
+]
+google = [
+  "google-api-python-client>=2.150,<3",
+  "google-auth-httplib2>=0.2,<1",
+  "google-auth-oauthlib>=1.2,<2",
+]
+browser = [
+  "playwright>=1.47,<2",
+]
 
 [project.scripts]
-job-search-demo = "demo_scraper.cli:main"
+job-scraper-demo = "portfolio_demo.__main__:main"
 
 [tool.setuptools.packages.find]
-where = ["."]
-include = ["demo_scraper*"]
+where = ["src"]
+
+[tool.setuptools.package-data]
+job_search_helper = ["demo_config/*.txt", "source_configuration_*.json"]
 
 [tool.pytest.ini_options]
+pythonpath = ["src"]
 testpaths = ["tests"]

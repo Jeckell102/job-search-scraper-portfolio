@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+<title id="title">Production architecture: collection, persistence, two-pass review, repair and monitoring</title>
+<desc id="desc">Concurrent public job board collection is buffered in SQLite. A single writer reconciles jobs, confirms publication, then releases versioned tasks for AI review. Decisions are guarded and written back. Independently, repair requires candidate qualification, and monitoring reads bounded projections.</desc>
+<defs>
+<marker id="arrow" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0 0 L9 3.5 L0 7Z" fill="#456075"/></marker>
+<marker id="teal" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0 0 L9 3.5 L0 7Z" fill="#087b74"/></marker>
+<style>
+text {font-family: system-ui, 'Segoe UI', Arial, sans-serif; fill:#183044}
+.h {font-size:20px;font-weight:700}.sub {font-size:13px;fill:#526d83}.box {font-size:15px;font-weight:650}.small {font-size:13px;fill:#456075}
+.line {fill:none;stroke:#456075;stroke-width:2;marker-end:url(#arrow)}
+.dotted {fill:none;stroke:#456075;stroke-width:2;stroke-dasharray:3 6;marker-end:url(#arrow)}
+.repair {fill:none;stroke:#a45b17;stroke-width:2;stroke-dasharray:7 5;marker-end:url(#arrow)}
+.return {fill:none;stroke:#087b74;stroke-width:2.2;marker-end:url(#teal)}
+</style>
+</defs>
+<rect width="1200" height="700" rx="18" fill="#ffffff"/>
+<text x="40" y="43" font-size="25" font-weight="750">Job Search Scraper</text>
+<text x="40" y="67" font-size="15" fill="#526d83">The real pipeline: collection, durable publication and managed assessment</text>
+<!-- stage panels -->
+<rect x="32" y="94" width="360" height="390" rx="14" fill="#f4f8ff" stroke="#c3d5ec"/>
+<rect x="420" y="94" width="360" height="390" rx="14" fill="#f5f9fb" stroke="#c5dce5"/>
+<rect x="808" y="94" width="360" height="390" rx="14" fill="#f7f4ff" stroke="#d6cbed"/>
+<text x="54" y="130" class="h">01 · Collect</text><text x="54" y="151" class="sub">Bounded parallel work</text>
+<text x="442" y="130" class="h">02 · Persist &amp; publish</text><text x="442" y="151" class="sub">Identity and delivery boundaries</text>
+<text x="830" y="130" class="h">03 · AI review</text><text x="830" y="151" class="sub">Version-bound decisions</text>
+<!-- stage 1 -->
+<rect x="64" y="170" width="296" height="65" rx="10" fill="#fff" stroke="#9db5cd"/>
+<text x="212" y="196" class="box" text-anchor="middle">Public employer careers sites</text>
+<text x="212" y="216" class="small" text-anchor="middle">ATS APIs · HTML · browser</text>
+<rect x="64" y="260" width="296" height="88" rx="10" fill="#e0eeff" stroke="#558ac6"/>
+<text x="212" y="287" class="box" text-anchor="middle">Provider adapters + fetch workers</text>
+<text x="212" y="309" class="small" text-anchor="middle">Normalize · retry · paginate</text>
+<text x="212" y="328" class="small" text-anchor="middle">Validate completeness</text>
+<rect x="64" y="378" width="296" height="73" rx="10" fill="#fff" stroke="#9db5cd"/>
+<text x="212" y="405" class="box" text-anchor="middle">Durable inventory inbox</text>
+<text x="212" y="428" class="small" text-anchor="middle">SQLite · saved fetch results</text>
+<path d="M212 235V260" class="line"/><path d="M212 348V378" class="line"/>
+<!-- stage 2 -->
+<rect x="452" y="170" width="296" height="65" rx="10" fill="#dceef6" stroke="#729fae"/>
+<text x="600" y="196" class="box" text-anchor="middle">Single coordinating writer</text>
+<text x="600" y="216" class="small" text-anchor="middle">Identity · deduplication · absence guards</text>
+<rect x="452" y="260" width="296" height="88" rx="10" fill="#fff" stroke="#9db5cd"/>
+<text x="600" y="287" class="box" text-anchor="middle">Jobs and cycle databases</text>
+<text x="600" y="309" class="small" text-anchor="middle">WAL · checkpoints · dirty-field outbox</text>
+<text x="600" y="328" class="small" text-anchor="middle">Revision and conflict records</text>
+<rect x="452" y="378" width="296" height="73" rx="10" fill="#fff" stroke="#9db5cd"/>
+<text x="600" y="404" class="box" text-anchor="middle">Field-level sync + readback</text>
+<text x="600" y="427" class="small" text-anchor="middle">Remote workbook / synthetic sink</text>
+<path d="M600 235V260" class="line"/><path d="M600 348V378" class="line"/>
+<!-- stage 3 -->
+<rect x="840" y="170" width="296" height="65" rx="10" fill="#fff" stroke="#baa9d9"/>
+<text x="988" y="196" class="box" text-anchor="middle">Versioned two-pass task queues</text>
+<text x="988" y="216" class="small" text-anchor="middle">Owned claims · leases · source hashes</text>
+<rect x="840" y="260" width="296" height="88" rx="10" fill="#ebe3fc" stroke="#9b80d1"/>
+<text x="988" y="286" class="box" text-anchor="middle">AI assessment interface</text>
+<text x="988" y="309" class="small" text-anchor="middle">Title triage → evidence review</text>
+<text x="988" y="328" class="small" text-anchor="middle">Deterministic fixture in demo</text>
+<rect x="840" y="378" width="296" height="73" rx="10" fill="#fff" stroke="#baa9d9"/>
+<text x="988" y="404" class="box" text-anchor="middle">Guarded decision publication</text>
+<text x="988" y="427" class="small" text-anchor="middle">Human-choice protection · receipts</text>
+<path d="M988 235V260" class="line"/><path d="M988 348V378" class="line"/>
+<!-- inter-stage arrows in gutters -->
+<path d="M360 414H406V202H452" class="line"/>
+<path d="M748 414H794V202H840" class="return"/>
+<path d="M840 430H804V471H600V450" class="return"/>
+<text x="694" y="468" class="small" fill="#087b74">verified outcomes</text>
+<!-- independent paths -->
+<rect x="32" y="534" width="550" height="99" rx="13" fill="#fff8ee" stroke="#e3b579"/>
+<text x="56" y="565" class="h">Independent repair path</text>
+<text x="56" y="590" class="small">Typed failure → durable repair task → candidate qualification</text>
+<text x="56" y="610" class="small">A separate admission and rollback boundary protects the scraper.</text>
+<rect x="618" y="534" width="550" height="99" rx="13" fill="#f0faf4" stroke="#8acda4"/>
+<text x="642" y="565" class="h">Read-only operational dashboard</text>
+<text x="642" y="590" class="small">Bounded projections, recent outcomes and source freshness</text>
+<text x="642" y="610" class="small">No producer changes, model calls or fabricated unknown counts.</text>
+<path d="M104 451V534" class="repair"/>
+<path d="M700 484V511H820V534" class="dotted"/>
+<path d="M1094 484V534" class="dotted"/>
+<text x="40" y="667" class="small">Solid: data and verified delivery · Dashed: separate repair · Dotted: read-only observations</text>
+</svg>

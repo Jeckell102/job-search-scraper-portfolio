@@ -1,77 +1,124 @@
-# Job Search Scraper — Portfolio Demonstration
+# Job Search Scraper
+### Turning thousands of job listings into a manageable opportunity pipeline
 
-This repository is a small, public, self-contained demonstration of the engineering ideas behind a private job-discovery system built for high-volume startup and technical-role research. It shows how to collect listings from multiple sources, make records idempotent, fan work out across workers, recover from a transient source failure, and pass normalized records into an AI-review boundary.
+[![CI](https://github.com/Jeckell102/job-search-scraper-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/Jeckell102/job-search-scraper-portfolio/actions/workflows/ci.yml)
 
-## Why it exists
+Job searches don't scale when every employer has a different careers site and every listing needs to be read manually. I built a system that collects listings across hundreds of employers, keeps their job inventories up to date, and uses AI to help surface promising opportunities for human review.
 
-Job boards repeat listings, sources fail intermittently, and a useful search workflow needs durable identity instead of a spreadsheet full of duplicates. The demonstration keeps the hard parts visible while using only synthetic data and a local in-memory SQLite database.
+It is designed to keep working when a careers site changes, a scan is interrupted, or an AI review is retried, without duplicating work or overwriting human decisions.
 
-## Architecture
+## Results at a glance
 
-```mermaid
-flowchart LR
-  F[synthetic source fixtures] --> D[parallel discovery workers]
-  D --> R[retry and validation boundary]
-  R --> S[(SQLite store)]
-  S --> A[review workers]
-  A --> O[fit labels and evidence]
-```
+| **960+** | **71,000+** | **490+** | **513** | **8×+** |
+| :---: | :---: | :---: | :---: | :---: |
+| Companies tracked | Job posting records collected | Qualified opportunities identified | Regression tests passed locally | Faster controlled processing |
 
-## What is demonstrated
+The first three figures are drawn from December 2026 operating records of the private application. They are not counts from the public demo. The regression count was verified locally, and the speedup comes from controlled historical benchmarks, not live network performance. [Metric definitions and evidence](docs/METRICS.md).
 
-- Python package structure, typed dataclasses, a command-line entry point, and tests.
-- Parallel collection with `ThreadPoolExecutor`.
-- Stable source-plus-external-ID keys and SQLite upserts for deduplication.
-- A bounded retry for a deterministic transient timeout.
-- A small review adapter that returns a score, label, and reason; production model calls are intentionally not included.
-- Synthetic listings that run without credentials, network access, browsers, databases, spreadsheets, or private services.
+This repository is a **sanitized edition of the actual privately operated system**, not a rewritten proof of concept. The public demo preserves its core collection, storage, review, recovery, and monitoring mechanisms, using fictional data and mock AI assessments so it can run without credentials.
 
-## Run it
+## Operational dashboard
 
-Requires Python 3.11 or newer.
+Actual dashboard UI, rendered from the synthetic two-company demo. The private hardware and model services are not connected, so their status is unavailable rather than invented.
+
+![Desktop dashboard overview from the offline demonstration](docs/media/dashboard-overview.png)
+
+[Full desktop dashboard](docs/media/dashboard-desktop.png) · [Mobile view](docs/media/dashboard-mobile.png) · [Illustrative larger fixture showing optional operational cards](docs/media/dashboard-scenario.png)
+
+## How the AI system works
+
+The architecture separates fast screening, detailed assessment, and engineering recovery so that each role has a well-defined job.
+
+| Specialized role | What it does |
+| --- | --- |
+| Collection workers | Fetch and normalize public job listings concurrently; save results before starting more work. |
+| First-pass review agents | Screen titles and route uncertain or promising jobs to a deeper review without needing to process every full description at once. |
+| Second-pass review agents | Examine full posting evidence, record a reasoned decision, or flag a job for further manual review when evidence is insufficient. |
+| Repair workflow | Separately investigates provider failures and qualifies proposed adapter repairs; it cannot silently turn an incomplete scan into a successful one. |
+
+**Parallel work with accountability.** Review workers receive separately owned tasks with expiration and input-version checks. If a worker is interrupted, another can resume available work; stale or duplicate decisions cannot silently replace newer results. Multiple review runs can coexist, and the system tracks unresolved work instead of treating an empty batch as completion.
+
+**Validation before delivery.** The orchestrator validates decisions, refreshes human choices, and verifies the remote record before reporting delivery. The human remains in control of final application choices and notes.
+
+**Real architecture, safe public demo.** The production system uses a managed AI assessment workflow and separate repair engineering. In this edition, deterministic assessment responses stand in for model inference, while the real claim, validation, writeback, and recovery machinery runs. No model service, private prompt, or API credential is included.
+
+![System architecture](docs/media/architecture.svg)
+
+[Detailed architecture and trust boundaries](docs/ARCHITECTURE.md) · [Review runtime](src/job_search_helper/review_runtime.py) · [Orchestration controller](src/job_search_helper/scrape_first_pass.py)
+
+## Run it in under five minutes
+
+Python 3.11+ is required. From the repository root:
 
 ```bash
 python -m venv .venv
-. .venv/bin/activate
-python -m pip install -e .
-job-search-demo
+source .venv/bin/activate
+python -m pip install -e '.[test]'
+job-scraper-demo --output ./demo-output/run-1
 python -m pytest -q
 ```
 
-The demo prints:
+Use a new, empty output directory for each demo. No API keys, model account, Google account, browser installation, external job-board requests or production services are required for the demo. All provider responses and the remote workbook are injected fixtures. Open `demo-output/run-1/dashboard.html` in your browser to explore the actual dashboard renderer.
 
-```json
-{"collected": 4, "inserted": 3, "reviews": 3, "sources": 2}
-```
+The run creates actual SQLite databases for job records, cycle checkpoints, the durable inventory inbox, and review queue. It also writes the result report and read-only dashboard snapshot. Nothing is sent to a live service.
 
-The four collected deliveries become three durable jobs because one listing is intentionally repeated. The transient source succeeds on its bounded retry.
+## What the demonstration proves
 
-## Design decisions
-
-1. **Identity before enrichment.** A source name and external listing ID form a stable key, so retries and repeated feeds update a record instead of creating another one.
-2. **Local durability before review.** Collection and persistence are separate from scoring; a review outage cannot erase collected evidence.
-3. **Bounded recovery.** The fixture retries one known transient failure and then fails loudly. It does not hide repeated failures.
-4. **Replaceable review boundary.** The demo's deterministic scorer has the same useful shape as a model adapter—input record, score, label, reason—without requiring an API key.
-5. **Small public surface.** Production connectors, private records, credentials, deployment settings, and original Git history are excluded by design.
-
-## Production scale, separately verified
-
-The private production workflow has tracked **960+ companies**, collected **71,000+ job posting records**, and rated **490+ opportunities** as potential or strong fits through the broader screening workflow. Those figures describe the private system and its historical operating evidence; this repository contains only a synthetic four-delivery demonstration.
-
-## Public versus private capabilities
-
-| Public demonstration | Private production system |
+| Stage | Observed behavior |
 | --- | --- |
-| Synthetic JSON fixtures | Live employer and job-board sources |
-| In-memory SQLite | Durable databases and guarded publication |
-| Deterministic review adapter | Managed multi-pass AI screening |
-| Three local worker threads | Larger, bounded worker pools and recovery controls |
-| Local CLI and tests | Operational scheduling, monitoring, and deployment |
+| Provider collection | Greenhouse and Lever responses are normalized by real adapters. Two concurrently active fetch workers were verified. |
+| Incomplete scan | A deliberately inconsistent inventory total produces a partial cycle, preserving positive postings. |
+| Recovery | The saved cycle resumes the incomplete company; the already complete company is not collected again. No duplicate jobs are created. |
+| Storage and publication | The production SQLite repository, inbox, and three-way synchronizer store and publish the records to a synthetic workbook. |
+| AI orchestration | Version-bound claims flow through title triage and final decision review. A deterministic mock supplies two fictional assessments; the real orchestration validates them. |
+| Guarded writeback | Two final decisions are saved, verified against the synthetic remote, and receive publication receipts. Both review passes reach DRAINED; zero dirty cells remain. |
+| Monitoring | The actual bounded read-only database projections feed the operational HTML dashboard. Unconnected host metrics remain unavailable. |
 
-## Validation
+The complete [synthetic run summary](docs/evidence/demo-results.json) is separate from historical operating data.
 
-The focused test suite covers stable-key deduplication, transient recovery, deterministic review output, and the end-to-end demo. No production services are started, no live sources are contacted, and no private data is needed.
+## Engineering highlights
 
-## Source and privacy note
+- **Provider contracts:** stable posting identifiers, normalized descriptions, pagination, explicit completeness and verified-empty checks. Failed or partial inventories cannot establish that absent jobs are closed.
+- **Concurrent collection, serialized writes:** fetch workers operate on isolated inputs; a durable inbox decouples collection from persistence. A single coordinating writer applies job changes and checkpoints.
+- **Durability and consistency:** jobs and progress are saved in SQLite, pending changes are queued, conflicting updates are held for review, and interrupted scans can resume. The implementation uses WAL, revision fencing, field-level outboxes and scoped delivery receipts.
+- **Two-pass AI review:** inexpensive title triage followed by evidence-based final assessment. Owned, lease-bound claims and source/version checks prevent stale or duplicate results from silently overwriting newer work.
+- **Human control:** manual job decisions and application notes take precedence over automatic changes. Local saves are distinct from verified remote publication.
+- **Independent repair architecture:** typed failures can enter a separate engineering queue. Candidate evidence, validation, release admission and rollback are separate from ordinary scraping. The production repair host and live model connection are not included or operated by the offline demo.
+- **Read-only operations monitor:** bounded SQLite projections, independent source freshness, explicit unavailable states and responsive static rendering; the dashboard does not control producer systems.
 
-This portfolio version was created from the design patterns of the private `job-search-scraper` repository, with a clean Git history and a deliberately smaller implementation. It does not publish production databases, original commits, personal job-search records, spreadsheet identifiers, internal hosts, network addresses, credentials, private configurations, obsolete handoffs, or deployment paths.
+See [architecture and source map](docs/ARCHITECTURE.md) for implementation paths, trust boundaries and verification scope.
+
+## Historical measurements — private application
+
+These dated aggregates come from historical private-system reports. They were **not** produced by the public demo and are not claims of current production uptime, total unique jobs, or public-edition throughput.
+
+| Observation | Reported result | Important limitation |
+| --- | --- | --- |
+| Dec 2, 2026 completed scan | 801 companies in scope; 429 complete, 268 partial, 104 blocked/other exceptions | A dated coverage snapshot, not 801 successful collections |
+| Dec 2, 2026 saved run report | 47,053 locally processed posting entries, ~4,281 seconds elapsed | Includes repeated/known entries; report was not cycle-bound |
+| Dec 2, 2026 installed targeted checks | 10/10 complete selected inventories, 2,201 aggregate listing entries | Selected corrected companies; not a full scan or publication benchmark |
+
+### Historical offline benchmarks (not production latency)
+
+- Single-writer refactor: median 31.397s to 3.635s on a fixed 1,200-record, in-memory API workload (three trials per version).
+- Local pipeline refactor: median 18.893s to 2.138s on 600 existing rows plus 192 new fixture jobs; simulated Sheets requests fell from 326 to 28.
+
+The two benchmark comparisons are historical controlled experiments, not live network speedups. [Measurement definitions and provenance](docs/METRICS.md).
+
+## Source map
+
+| Component | Implementation |
+| --- | --- |
+| Collection and provider adapters | [ats.py](src/job_search_helper/ats.py), [browser_scraper.py](src/job_search_helper/browser_scraper.py), [provider modules](src/job_search_helper/) |
+| Pipeline and recovery | [engine.py](src/job_search_helper/engine.py), [local_pipeline.py](src/job_search_helper/local_pipeline.py), [inbox.py](src/job_search_helper/inbox.py) |
+| Storage, synchronization | [sqlite_repository.py](src/job_search_helper/sqlite_repository.py), [sheets_sync.py](src/job_search_helper/sheets_sync.py), [run_sync.py](src/job_search_helper/run_sync.py) |
+| AI review | [scrape_first_pass.py](src/job_search_helper/scrape_first_pass.py), [review_queue.py](src/job_search_helper/review_queue.py), [review_runtime.py](src/job_search_helper/review_runtime.py), [review_publication.py](src/job_search_helper/review_publication.py) |
+| Repair workflow | [company_repair_intake.py](src/job_search_helper/company_repair_intake.py), [ordinary_wrapper_queue.py](src/job_search_helper/ordinary_wrapper_queue.py), [release_qualification.py](src/job_search_helper/release_qualification.py) |
+| Observability | [monitoring dashboard](src/monitoring_dashboard/) |
+| Runnable demo and regressions | [portfolio_demo](src/portfolio_demo/), [tests](tests/) |
+
+## Privacy and publication
+
+The public edition uses synthetic employer IDs, fictional input records and sample policy configuration. Integration credentials and private resource IDs are replaced with environment-variable placeholders; the private employer registry, live records, prompts, credentials, deployment topology, host-only service and native release authorization are not included. Public employer endpoint code is retained as representative adapter engineering; it is not a copy of the private employer configuration.
+
+The demo is the supported entry point. The retained source illustrates native operational mechanisms but is **not** a drop-in deployment of the private system. See [sanitization and scope](docs/SANITIZATION.md) and [regression verification](docs/TESTING.md).

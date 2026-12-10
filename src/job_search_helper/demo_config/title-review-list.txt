@@ -1,0 +1,11 @@
+# Synthetic demonstration configuration, not production preferences.
+Field Solutions Engineering Lead
+Field Applications Engineer
+Field Solutions Engineer
+Field Support Engineer
+Field Service Engineer
+Sales Engineer
+Technical Program Manager
+Product Manager
+Applications Engineer
+Solutions Engineer

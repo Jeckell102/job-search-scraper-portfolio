@@ -1,0 +1,23 @@
+# Synthetic demonstration configuration, not production preferences.
+Software Engineer
+# Example titles excluded by the fictional screening policy.
+Payroll Analyst
+Payroll Operations Manager
+Administrative Assistant
+Talent Sourcer
+Technical Sourcer
+Executive Assistant
+Warehouse Associate
+Material Handler
+Machinist
+Engineering Intern
+Legal Counsel
+Field Test Automation Engineer
+Talent Acquisition Program Manager
+Graphic Designer
+Systems Engineer
+Software Developer
+Electrical Engineer
+Mechanical Engineer
+Materials Engineer
+Maintenance Operations Lead
