@@ -40,4 +40,4 @@ After the founder-facing README and CI revision, the full suite was rerun in one
 
 ## Engineering evidence excerpts
 
-Run `python -m pytest -q tests/test_engineering_evidence.py` in the supported environment. Four focused synthetic tests cover stable receipt fingerprints, immutable evidence storage, duplicate/conflict handling, and closed-case history. They do not exercise live Jetson inference, task dispatch, or deployment.
+Run `python -m pytest -q tests/test_engineering_evidence.py` in the supported environment. Six focused synthetic tests cover stable receipt fingerprints, immutable evidence storage, duplicate/conflict handling, closed-case history, task and assignment identity, and read-only case evidence integrity. The six passed on the local system Python 3.10 with the source directory on PYTHONPATH; this focused run is separate from the prior full Python 3.11 suite. They do not exercise live Jetson inference, task dispatch, or deployment.
