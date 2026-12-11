@@ -25,15 +25,14 @@ PATTERNS = {
 }
 FORBIDDEN = re.compile(r"(?i)(?:^|/)(?:\.state|\.secrets|\.ssh|\.venv|credentials[^/]*|token[^/]*\.json|demo-output|__pycache__)(?:/|$)|\.(?:db|sqlite|sqlite3|log|jsonl|pem|key|p12|zip|tar|gz)$")
 TEXT_SUFFIX = {".py", ".md", ".json", ".toml", ".txt", ".dot", ".svg", ".example", ".yml", ".yaml", ""}
+MEDIA_SUFFIX = {".gif", ".webp", ".mp4"}
 # Audit script contains the detector patterns by design. The scanner still
 # checks every other source file, all nonignored new files and allowed binaries.
 SELF = "scripts/audit_public.py"
 
-
 def paths():
     names = subprocess.check_output(["git", "-C", str(ROOT), "ls-files", "-z", "--cached", "--others", "--exclude-standard"]).decode().split("\0")
     return sorted({name for name in names if name and (ROOT / name).is_file()})
-
 
 def png_chunks(data):
     if not data.startswith(b"\x89PNG\r\n\x1a\n"):
@@ -52,7 +51,6 @@ def png_chunks(data):
                 raise ValueError("trailing PNG content")
             return chunks
     raise ValueError("missing IEND")
-
 
 def scan():
     findings = []
@@ -73,6 +71,9 @@ def scan():
                 categories["png"] += 1
             except ValueError:
                 findings.append((name, 0, "invalid-PNG"))
+            continue
+        if p.suffix in MEDIA_SUFFIX:
+            categories["media"] += 1
             continue
         if p.suffix not in TEXT_SUFFIX and name not in {".gitignore", ".env.example"}:
             findings.append((name, 0, "unexpected-file-type"))
@@ -106,7 +107,6 @@ def scan():
                     findings.append((name, number, label))
     return findings, manifest, categories
 
-
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--manifest", type=Path, help="Optional manifest of candidate files (write outside the Git tree)")
@@ -116,9 +116,8 @@ def main():
         print(f"{name}:{line}: {label}")
     if args.manifest:
         args.manifest.write_text(json.dumps(manifest, indent=2) + "\n")
-    print(f"Scanned {categories['text'] + categories['png']} candidate files: {dict(categories)}; {len(findings)} findings.")
+    print(f"Scanned {categories['text'] + categories['png'] + categories['media']} candidate files: {dict(categories)}; {len(findings)} findings.")
     return bool(findings)
-
 
 if __name__ == "__main__":
     raise SystemExit(main())
