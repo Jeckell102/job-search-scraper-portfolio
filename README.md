@@ -13,7 +13,7 @@ It is designed to keep working when a careers site changes, a scan is interrupte
 
 ![One-minute demo preview](demo/Job-Scraper-Demo-preview.gif)
 
-[Watch or download the one-minute system demo](demo/Job-Scraper-Demo.mp4). The video shows the public portfolio workflow and dashboard walkthrough; the file is stored with Git LFS so the source repository stays lightweight.
+[Watch or download the one-minute system demo](demo/Job-Scraper-Demo.mp4). The preview shows the public portfolio workflow and dashboard walkthrough; the full compressed MP4 is available through the download link.
 
 ### Operating views
 
