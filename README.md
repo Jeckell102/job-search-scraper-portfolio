@@ -47,6 +47,10 @@ The public repository retains representative repair, qualification, release-cont
 
 [Independent engineering and learning subsystem architecture](docs/ENGINEERING_SUBSYSTEM.md) · [Coordinator records](src/engineering_evidence/coordinator_records.py) · [Evidence and learning source](src/engineering_evidence/) · [Offline regression tests](tests/test_engineering_evidence.py) · [Illustrative sanitized outcome records](docs/evidence/engineering-outcomes.json)
 
+## One-minute demo
+
+[Watch or download the one-minute system demo](demo/Job-Scraper-Demo.mp4). The video shows the public portfolio workflow and dashboard walkthrough; the file is stored with Git LFS so the source repository stays lightweight.
+
 ## Operational dashboard
 
 Actual dashboard UI, rendered from the synthetic two-company demo. The private hardware and model services are not connected, so their status is unavailable rather than invented.
