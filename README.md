@@ -11,7 +11,7 @@ It is designed to keep working when a careers site changes, a scan is interrupte
 
 ## One-minute demo
 
-<video controls width="100%" src="https://github.com/Jeckell102/job-search-scraper-portfolio/raw/refs/heads/main/demo/Job-Scraper-Demo.mp4"></video>
+![One-minute demo preview](demo/Job-Scraper-Demo-preview.gif)
 
 [Watch or download the one-minute system demo](demo/Job-Scraper-Demo.mp4). The video shows the public portfolio workflow and dashboard walkthrough; the file is stored with Git LFS so the source repository stays lightweight.
 
