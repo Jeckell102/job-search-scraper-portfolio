@@ -3,11 +3,9 @@
 
 [![CI](https://github.com/Jeckell102/job-search-scraper-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/Jeckell102/job-search-scraper-portfolio/actions/workflows/ci.yml)
 
-Job searches don't scale when every employer has a different careers site and every listing needs to be read manually. I built a system that collects listings across hundreds of employers, keeps their job inventories up to date, and uses AI to help surface promising opportunities for human review.
+Job searches don't scale when every employer has a different careers site and every listing needs to be read manually. I built a system that collects listings across hundreds of employers, keeps inventories current, and uses AI to surface promising opportunities for human review.
 
-The system uses AI in two distinct ways: to assess job opportunities and to assist development of the employer-specific software integrations (adapters) that collect them. In the private engineering workflow, an independent development coordinator owns the development lifecycle and release evidence; NVIDIA Jetson supplies local model inference. A separate experience library records engineering outcomes and lessons for future work.
-
-It is designed to keep working when a careers site changes, a scan is interrupted, or an AI review is retried, without duplicating work or overwriting human decisions.
+AI supports both job assessment and development of the employer-specific adapters that collect listings. The private workflow uses an independent engineering coordinator, bounded NVIDIA Jetson inference, and an experience library for verified lessons. Collection, review, and recovery are designed to survive site changes and interrupted runs without duplicating work or overwriting human decisions.
 
 ## One-minute demo
 
@@ -15,7 +13,8 @@ It is designed to keep working when a careers site changes, a scan is interrupte
 
 [Watch or download the one-minute system demo](demo/Job-Scraper-Demo.mp4). The preview shows the public portfolio workflow and dashboard walkthrough; the full compressed MP4 is available through the download link.
 
-### Operating views
+<details>
+<summary>Operating views</summary>
 
 ![Job Search Master summary view](docs/media/job-search-summary-screenshot.webp)
 
@@ -23,11 +22,13 @@ It is designed to keep working when a careers site changes, a scan is interrupte
 
 ![Job History operating view](docs/media/job-history-screenshot.webp)
 
+</details>
+
 ## Results at a glance
 
 | **960+** | **71,000+** | **490+** | **513** | **8×+** | **3** |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| Companies tracked | Job posting records collected | Qualified opportunities identified | Baseline regression tests passed locally | Faster controlled processing | AI-authored integrations validated |
+| Companies tracked | Job posting records collected | Qualified opportunities identified | Historical baseline regression tests | Faster controlled processing | AI-authored integrations validated |
 
 The first three figures are drawn from December 2026 operating records of the private application. They are not counts from the public demo. The regression count was verified locally, and the speedup comes from controlled historical benchmarks, not live network performance. The three integrations passed documented live validation in the private workflow. [Metric definitions and evidence](docs/METRICS.md).
 
