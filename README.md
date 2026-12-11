@@ -9,6 +9,10 @@ The system uses AI in two distinct ways: to assess job opportunities and to assi
 
 It is designed to keep working when a careers site changes, a scan is interrupted, or an AI review is retried, without duplicating work or overwriting human decisions.
 
+## One-minute demo
+
+[Watch or download the one-minute system demo](demo/Job-Scraper-Demo.mp4). The video shows the public portfolio workflow and dashboard walkthrough; the file is stored with Git LFS so the source repository stays lightweight.
+
 ## Results at a glance
 
 | **960+** | **71,000+** | **490+** | **513** | **8×+** | **3** |
@@ -46,10 +50,6 @@ Historical internal verification documented three model-authored wrapper release
 The public repository retains representative repair, qualification, release-control and evidence-storage source. Its offline demo does not execute Jetson inference, contact live employers, deploy wrappers or run the complete private learning service. The native production worker, model configuration and release authorization remain private.
 
 [Independent engineering and learning subsystem architecture](docs/ENGINEERING_SUBSYSTEM.md) · [Coordinator records](src/engineering_evidence/coordinator_records.py) · [Evidence and learning source](src/engineering_evidence/) · [Offline regression tests](tests/test_engineering_evidence.py) · [Illustrative sanitized outcome records](docs/evidence/engineering-outcomes.json)
-
-## One-minute demo
-
-[Watch or download the one-minute system demo](demo/Job-Scraper-Demo.mp4). The video shows the public portfolio workflow and dashboard walkthrough; the file is stored with Git LFS so the source repository stays lightweight.
 
 ## Operational dashboard
 
