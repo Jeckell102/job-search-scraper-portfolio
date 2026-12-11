@@ -17,9 +17,9 @@ It is designed to keep working when a careers site changes, a scan is interrupte
 
 ### Operating views
 
-![Job History operating view](docs/media/job-history-screenshot.webp)
-
 ![Job Search Master summary view](docs/media/job-search-summary-screenshot.webp)
+
+![Job History operating view](docs/media/job-history-screenshot.webp)
 
 ## Results at a glance
 
